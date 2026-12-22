@@ -21,7 +21,7 @@ sudo docker --version && sudo docker compose version
 2. 拉取仓库（公开仓库，不用登录 GitHub）：
 
 ```bash
-git clone -b master https://github.com/hello-y4/docker-zh.git && cd docker-zh
+git clone https://github.com/hello-y4/docker-zh.git && cd docker-zh
 ```
 
 3. 构建并启动：
