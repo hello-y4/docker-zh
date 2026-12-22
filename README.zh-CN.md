@@ -1,0 +1,39 @@
+# Jenkins 中文 Web 界面版
+
+本目录基于 jenkinsci/docker 官方仓库，新增中文界面配置：
+
+- 预装 `locale` 插件
+- 预装 `localization-zh-cn` 简体中文插件
+- 首次启动自动设置系统语言为 `zh_CN`
+- 忽略浏览器语言，强制所有用户使用简体中文
+- JVM 默认语言保持英文，避免 Jenkins 启动时缓存部分英文文本
+
+## 构建并启动
+
+```bash
+docker compose -f compose.zh-cn.yaml up -d --build
+```
+
+打开：
+
+```text
+http://localhost:8080
+```
+
+查看初始管理员密码：
+
+```bash
+docker exec jenkins-zh-cn cat /var/jenkins_home/secrets/initialAdminPassword
+```
+
+## 只构建镜像
+
+```bash
+docker build -f Dockerfile.zh-cn -t jenkins-zh-cn:lts-jdk21 .
+docker run -d --name jenkins-zh-cn -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home jenkins-zh-cn:lts-jdk21
+```
+
+## 说明
+
+- 部分第三方插件没有简体中文翻译时，仍会显示英文，这是插件本身未汉化。
+- 如果使用已有 Jenkins 数据卷，插件和初始化脚本会在容器启动时复制到数据卷；如界面未立即切换，重启一次容器。

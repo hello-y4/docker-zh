@@ -1,0 +1,9 @@
+FROM jenkins/jenkins:lts-jdk21
+
+# Jenkins caches some text using the JVM default locale during startup.
+# Keep the JVM default in English and let the Locale plugin force zh_CN for the web UI.
+ENV JENKINS_JAVA_OPTS="-Duser.language=en -Duser.country=US"
+
+RUN jenkins-plugin-cli --plugins locale localization-zh-cn
+
+COPY zh-cn/init.groovy.d/01-locale-zh-cn.groovy /usr/share/jenkins/ref/init.groovy.d/01-locale-zh-cn.groovy
